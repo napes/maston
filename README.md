@@ -105,3 +105,8 @@ you don't know, and don't put the server on a public address: it has no rate lim
 uv run --group dev python -m pytest
 uv run ruff check maston tests
 ```
+
+## License
+
+[MIT](LICENSE). The two fonts in `maston/static` are under the SIL Open Font License, in the files beside them. Each published package
+keeps its own license, which its page names.

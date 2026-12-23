@@ -3,6 +3,8 @@ name = "maston"
 version = "0.1.0"
 description = "A package registry and theorem index for Rattle"
 requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE", "maston/static/*-LICENSE.txt"]
 dependencies = [
   "fastapi",
   "uvicorn",
