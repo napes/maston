@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block search %}{% endblock %}
+{% block main %}
+<div class="wrap">
+  <header class="head">
+    <h1>Theorems</h1>
+    <p class="quiet">Give the names and symbols that the statement should mention. Repeat one to ask for it twice: <a class="mono" href="/theorems?q=drop+drop">drop drop</a> finds <span class="mono">drop m (drop n l)</span>.</p>
+    <form class="filters" action="/theorems">
+      <input type="search" name="q" value="{{ q }}" placeholder="reverse ++" aria-label="Symbols" autofocus>
+      <select name="kind" aria-label="Kind"><option value="">any kind</option>{% for k in KINDS %}<option{% if k == kind %} selected{% endif %}>{{ k }}</option>{% endfor %}</select>
+      {% if package %}<input type="hidden" name="package" value="{{ package }}">{% endif %}
+      <button>Search</button>
+    </form>
+  </header>
+  {% if q %}
+  <p class="quiet">{{ total|n }} match{{ "" if total == 1 else "es" }}{% if package %} in {{ package }} (<a href="/theorems?q={{ q|urlencode }}">search every package</a>){% endif %}{% if total > items|length %}, the closest {{ items|length }} shown{% endif %}</p>
+  {% for it in items %}
+  <article class="item">
+    <div class="line"><span class="title"><a href="{{ item_url(it) }}">{{ it.name }}</a></span><span class="kind">{{ it.kind }}</span><span class="end small"><a href="/p/{{ it.package }}">{{ it.package }}</a></span></div>
+    <p class="st">{{ it.statement }}</p>
+    {% for word, label, text in it.clauses|fromjson %}<p class="st"><b>{{ word }}{% if label %} {{ label }}{% endif %}</b> {{ text }}</p>{% endfor %}
+    {% if it.doc %}<p class="quiet small">{{ it.doc|truncate(220)|comment }}</p>{% endif %}
+  </article>
+  {% else %}<p>Nothing mentions all of those. Try fewer symbols, or a name as it's written in code, such as <span class="mono">length</span>.</p>{% endfor %}
+  {% endif %}
+  {% if static %}<div id="found" data-big="{{ big|tojson|forceescape }}"><noscript>The search needs JavaScript.</noscript></div>{% endif %}
+  <p>&nbsp;</p>
+</div>
+{% endblock %}

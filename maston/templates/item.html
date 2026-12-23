@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% block main %}
+{% set theory = kind|default("library") == "theory" %}
+{% set texts = THEORY_VERDICTS if theory else VERDICTS %}
+<div class="wrap">
+  <header class="head">
+    <h1 class="mono" style="font-weight:400;font-size:28px">{{ item.name }}</h1>
+    <p class="quiet">{{ item.kind|capitalize }} in <a href="/p/{{ package.name }}/{{ row.version }}?view=promises">{{ package.name }} {{ row.version }}</a> {{ parts.kind_tag(kind|default("library")) }}, {{ item.file }}:{{ item.line }}</p>
+  </header>
+  <div class="page">
+    <div>
+      {% if item.doc %}<p class="prose">{{ item.doc|comment }}</p>{% endif %}
+      <p class="st" style="font-size:16px">{{ statement(item.statement, item.name) }}</p>
+      {{ parts.clause_lines(clauses, statement) }}
+      {% if item.source and item.kind != "function" %}<h2 style="margin-top:32px;font-size:18px">{{ "Proof" if item.kind == "theorem" else "Definition" }}</h2><pre>{{ code(item.source, item.file) }}</pre>{% endif %}
+      <h2 style="margin-top:32px;font-size:18px">Mentioned by</h2>
+      <ul class="rows">{% for it in used %}<li><div class="line"><a class="mono" href="{{ item_url(it) }}">{{ it.name }}</a><span class="kind">{{ it.kind }}</span><span class="end small">{{ it.package }}</span></div><p class="st quiet">{{ it.statement|truncate(200) }}</p></li>{% else %}<li class="quiet">No other statement.</li>{% endfor %}</ul>
+      {% if used %}<p class="quiet small">Matched by name, so this can include another item called {{ item.name }}.</p>{% endif %}
+    </div>
+    <aside class="v-{{ verdict }}">
+      <section>
+        {% if package.builtin %}<p class="verdict">{{ diamond("proved", 18) }} toolchain</p><p>Comes with Rattle. There is nothing to add.</p>
+        {% else %}<p class="verdict">{{ diamond(verdict, 18) }} {{ verdict }}</p><p>{{ texts[verdict] }}</p>{% endif %}
+      </section>
+      <section><h2>Use it</h2>
+        {% if not package.builtin %}<pre>maston add {{ package.name }}</pre>{% endif %}
+        {% if item.kind == "function" or (item.kind == "type" and item.file.endswith(".rt")) %}<pre>use {{ item.module }}::{{ item.name.split("::")[0] }};</pre>{% elif item.exported %}<pre>from {{ item.module }} use {{ item.name }}</pre>{% else %}<p>It's in proofs/, so only its own crate can use it.</p>{% endif %}
+      </section>
+    </aside>
+  </div>
+</div>
+{% endblock %}

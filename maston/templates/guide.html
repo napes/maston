@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="wrap"><header class="head"><h1>Guide</h1></header>
+<div class="prose" style="padding-bottom:60px">
+<h2 id="use">Use a package</h2>
+<p>In your Bazel module's folder, <code>maston add verne/nat</code> writes the first two of these, and prints the label for the third.</p>
+<pre># .bazelrc
+common --registry={{ base_url }}/bazel
+common --registry=https://bcr.bazel.build
+
+# MODULE.bazel
+bazel_dep(name = "maston.rules", version = "0.1.0")
+bazel_dep(name = "verne.nat", version = "0.1.0")
+
+# BUILD.bazel
+load("@maston.rules//:defs.bzl", "rattle_binary")   # in place of @rattle//bazel:rules.bzl
+
+deps = ["@verne.nat//:nat", "@rattle//library/std"]</pre>
+<p>Bazel fetches the package and checks its hash, and your build proves it again. You needn't trust Maston for that.</p>
+<h2 id="theories">AnTT libraries</h2>
+<p>A package is a Rattle crate or an AnTT library. An AnTT library holds only AnTT: it has no code, foreign functions or target, so it works on any machine. <code>maston add acme/six</code> adds one, and you import it by its library name, the scope and the crate joined by <code>_</code>:</p>
+<pre>from acme_six use …
+
+# BUILD.bazel of a Rattle crate that uses it
+theories = ["@acme.six//:six"]</pre>
+<p>You don't need Rattle code or Bazel for this. In a folder with an <code>antt-project.json</code>, <code>maston add</code> fetches the library into <code>.maston/</code> and mounts it, and <code>antt check src</code> does the rest. Commit <code>maston.toml</code>, and <code>maston sync</code> fetches the libraries again elsewhere.</p>
+<h2 id="names">Namespaces</h2>
+<p>Every package is <code>scope/crate</code>, and there is no other kind of name. A scope has lowercase letters and digits, and no <code>_</code>. The first to publish to a scope owns it. In Rattle code you write only the crate's name, as in <code>use nat::Nat;</code>.</p>
+<p>Rattle allows one crate of each name in a program. So <code>verne/types</code> and <code>acme/types</code> can both be published, but one program can't use both until Rattle gives crates an identity apart from their names.</p>
+<h2 id="verdicts">What a verdict means</h2>
+<h3>Rattle crates</h3>
+<table>{% for v, text in VERDICTS.items() %}<tr><td><span class="verdict v-{{ v }}">{{ diamond(v) }} {{ v }}</span></td><td>{{ text }}</td></tr>{% endfor %}</table>
+<h3>AnTT libraries</h3>
+<table>{% for v, text in (THEORY_VERDICTS|default({})).items() %}<tr><td><span class="verdict v-{{ v }}">{{ diamond(v) }} {{ v }}</span></td><td>{{ text }}</td></tr>{% endfor %}</table>
+<p>A verdict says that a crate's code meets its contracts, or that a library's proofs prove its statements. It doesn't say that the contracts or statements are the ones you want, so read those, and the specs and definitions that they cite. Rattle's own threat model lists what else is trusted.</p>
+<h2 id="publish">Publish a package</h2>
+{% if static %}<p>This registry is plain files, so <code>maston publish</code> can't write to it yet. It works with a registry of your own: a server, or a folder.</p>
+{% endif %}<pre>maston new acme/heap            # a Rattle crate
+maston new acme/six --theory    # an AnTT library
+maston publish                  # from the package's folder</pre>
+<p>A repository of many crates can list them in a <code>maston-workspace.toml</code>, and Maston reads each one's dependencies from its Bazel file: <code>maston publish --workspace maston-workspace.toml</code>.</p>
+<p>A crate holds <code>src/</code>, <code>specs/</code>, <code>lemmas/</code> and <code>proofs/</code>, with a README. An AnTT library holds <code>src/</code>, with only <code>.antt</code> files in it. Neither can have build files, because Maston writes them from the manifest. A published version never changes. If one is wrong, yank it and publish another.</p>
+</div></div>
+{% endblock %}

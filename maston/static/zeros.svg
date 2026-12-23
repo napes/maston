@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="t d">
+<title id="t">Maston and the three zeros</title>
+<desc id="d">On the Arctic ice, J.-T. Maston, with a top hat, a huge moustache and a hook for a hand, runs on the spot with a net after three laughing chalk zeros. Behind him are a ringing telephone and a blackboard that says 40 000, with three gaps.</desc>
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27407f"/><stop offset=".45" stop-color="#5a86c0"/><stop offset=".78" stop-color="#f3b9a6"/><stop offset="1" stop-color="#ffe3b8"/></linearGradient>
+  <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb0c4"/><stop offset="1" stop-color="#256a93"/></linearGradient>
+  <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bfdcf0"/></linearGradient>
+  <linearGradient id="aur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ff5c8" stop-opacity="0"/><stop offset=".6" stop-color="#8ff5c8" stop-opacity=".55"/><stop offset="1" stop-color="#c9a4ff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="sun"><stop offset="0" stop-color="#fff6d8"/><stop offset=".35" stop-color="#ffe6a6" stop-opacity=".8"/><stop offset="1" stop-color="#ffd58c" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+  <clipPath id="cBody"><path d="M-36-156C-66-122-70-74-46-58L46-58C74-74 68-124 40-158Z"/></clipPath>
+  <clipPath id="cHead"><path d="M-40-206C-44-246-14-262 14-260C48-258 62-232 58-204C56-172 34-156 8-156C-22-156-38-174-40-206Z"/></clipPath>
+  <clipPath id="cHat"><path d="M-30-250L-42-330C-20-344 34-344 54-332L46-250C24-240-10-240-30-250Z"/></clipPath>
+  <clipPath id="cZero"><path d="M0-112C32-112 47-86 47-54C47-20 30 4 0 4C-30 4-47-20-47-54C-47-86-32-112 0-112Z"/></clipPath>
+  <symbol id="flake" overflow="visible"><circle r="3" fill="#fff"/></symbol>
+
+  <!-- A chalk zero. Its hole is its laughing mouth. -->
+  <g id="zero">
+    <path d="M0-112C32-112 47-86 47-54C47-20 30 4 0 4C-30 4-47-20-47-54C-47-86-32-112 0-112Z" fill="#fffdf4"/>
+    <g clip-path="url(#cZero)">
+      <path d="M-60-120C-34-70-40-10 22 14L-60 20Z" fill="#c3d5ee"/>
+      <path d="M14-104C30-100 38-84 39-70" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+      <g stroke="#dfe6ef" stroke-width="2.5" stroke-linecap="round"><path d="M22-22l10-8M26-10l9-8M-10-98l-9 7"/></g>
+    </g>
+    <path d="M0-112C32-112 47-86 47-54C47-20 30 4 0 4C-30 4-47-20-47-54C-47-86-32-112 0-112Z" fill="none" stroke="#2b2140" stroke-width="5.5"/>
+    <path d="M-17-48C-10-52 12-52 19-48C22-26 14-12 1-12C-13-12-20-26-17-48Z" fill="#4a1f3d" stroke="#2b2140" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M-11-22C-6-32 10-32 14-22C10-14 -6-14-11-22Z" fill="#f2748c"/>
+    <ellipse cx="-28" cy="-46" rx="8" ry="5" fill="#ffb3a8" opacity=".85"/><ellipse cx="31" cy="-46" rx="8" ry="5" fill="#ffb3a8" opacity=".85"/>
+  </g>
+  <g id="eyes">
+    <ellipse cx="-12" cy="-74" rx="10.5" ry="14" fill="#fff" stroke="#2b2140" stroke-width="4"/><ellipse cx="13" cy="-74" rx="10.5" ry="14" fill="#fff" stroke="#2b2140" stroke-width="4"/>
+    <ellipse cx="-14" cy="-71" rx="5" ry="7.5" fill="#2b2140"/><ellipse cx="11" cy="-71" rx="5" ry="7.5" fill="#2b2140"/>
+    <circle cx="-12.500" cy="-75" r="2" fill="#fff"/><circle cx="12.500" cy="-75" r="2" fill="#fff"/>
+  </g>
+  <g id="shut" fill="none" stroke="#2b2140" stroke-width="4.5" stroke-linecap="round"><path d="M-22-70C-18-82-6-82-3-70M4-70C7-82 19-82 23-70"/></g>
+</defs>
+<style>
+  .ink { stroke: #2b2140; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+  .line { fill: none; stroke: #2b2140; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+  .chalk { fill: none; stroke: #f7f5ea; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  g, path, ellipse, use { transform-box: view-box; }
+  @keyframes run { from { transform: rotate(52deg); } to { transform: rotate(-58deg); } }
+  @keyframes shin { 0%, 100% { transform: rotate(12deg); } 50% { transform: rotate(58deg); } }
+  @keyframes bob { from { transform: translateY(0) rotate(0); } to { transform: translateY(-7px) rotate(-1.5deg); } }
+  @keyframes slip { 0%, 100% { transform: translateX(-16px) rotate(1deg); } 50% { transform: translateX(20px) rotate(5deg); } }
+  @keyframes swing { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(24deg); } }
+  @keyframes grab { 0%, 100% { transform: rotate(12deg); } 50% { transform: rotate(-22deg); } }
+  @keyframes wag { from { transform: rotate(-5deg) scaleX(1); } to { transform: rotate(5deg) scaleX(1.05); } }
+  @keyframes hat { 0%, 60%, 100% { transform: translateY(0) rotate(6deg); } 80% { transform: translateY(-15px) rotate(13deg); } }
+  @keyframes flap { from { transform: rotate(-9deg) scaleY(1); } to { transform: rotate(12deg) scaleY(.86); } }
+  @keyframes hop { 0%, 100% { transform: translateY(0) scale(1.13, .85); } 16% { transform: translateY(-14px) scale(.93, 1.09); } 50% { transform: translateY(-62px) scale(1, 1); } 84% { transform: translateY(-14px) scale(.93, 1.09); } }
+  @keyframes shade { 0%, 100% { transform: scaleX(1.1); opacity: .32; } 50% { transform: scaleX(.6); opacity: .14; } }
+  @keyframes skate { 0%, 100% { transform: translateX(-26px) rotate(-9deg); } 50% { transform: translateX(30px) rotate(11deg); } }
+  @keyframes float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(9px) rotate(3deg); } }
+  @keyframes wave { from { transform: rotate(-18deg); } to { transform: rotate(26deg); } }
+  @keyframes giggle { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+  @keyframes ring { 0%, 38%, 100% { transform: rotate(0); } 3%, 15%, 27% { transform: rotate(-6deg); } 9%, 21%, 33% { transform: rotate(6deg); } }
+  @keyframes marks { 0%, 36%, 100% { opacity: 0; } 4%, 32% { opacity: 1; } }
+  @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96.500% { transform: scaleY(.08); } }
+  @keyframes gap { 0%, 100% { opacity: .25; } 50% { opacity: .9; } }
+  @keyframes fall { from { transform: translate(0, -40px); } to { transform: translate(-70px, 560px); } }
+  @keyframes glow { 0%, 100% { transform: translateX(-26px) skewX(-5deg); opacity: .55; } 50% { transform: translateX(34px) skewX(7deg); opacity: 1; } }
+  @keyframes tide { from { transform: translateX(0); } to { transform: translateX(-80px); } }
+  @keyframes wobble { 0%, 88%, 100% { transform: rotate(7deg); } 91%, 96% { transform: rotate(9.500deg); } 93.500% { transform: rotate(5deg); } }
+  .slip { animation: slip 2.600s ease-in-out infinite; } .bob { animation: bob .21s ease-in-out infinite alternate; }
+  .leg { animation: run .42s ease-in-out infinite alternate; transform-origin: 0 -66px; } .leg.b { animation-direction: alternate-reverse; }
+  .shin { animation: shin .84s ease-in-out infinite; transform-origin: 0 -34px; } .leg.b .shin { animation-delay: -.42s; }
+  .net { animation: swing 1.300s ease-in-out infinite; transform-origin: 26px -140px; } .arm { animation: grab .65s ease-in-out infinite; transform-origin: 2px -138px; }
+  .tash { animation: wag .21s ease-in-out infinite alternate; transform-origin: 40px -192px; } .hat { animation: hat 1.300s ease-in-out infinite; transform-origin: 4px -250px; }
+  .scarf { animation: flap .3s ease-in-out infinite alternate; transform-origin: -22px -156px; } .tail { animation: flap .26s ease-in-out infinite alternate; transform-origin: -40px -70px; }
+  .blink { animation: blink 3.700s infinite; transform-origin: 36px -218px; }
+  .hop { animation: hop .95s cubic-bezier(.4, 0, .6, 1) infinite; transform-origin: 0 24px; } .shade { animation: shade .95s ease-in-out infinite; transform-origin: 0 28px; }
+  .skate { animation: skate 2.100s ease-in-out infinite; transform-origin: 0 28px; } .float { animation: float 3.400s ease-in-out infinite; transform-origin: 0 30px; }
+  .wave { animation: wave .34s ease-in-out infinite alternate; transform-origin: 42px -58px; } .giggle { animation: giggle .17s ease-in-out infinite alternate; }
+  .ring { animation: ring 2.600s linear infinite; transform-origin: 0 0; } .marks { animation: marks 2.600s linear infinite; }
+  .gap { animation: gap 1.600s ease-in-out infinite; } .glow { animation: glow 11s ease-in-out infinite; transform-origin: 600px 120px; } .glow.b { animation-duration: 15s; animation-delay: -6s; }
+  .tide { animation: tide 5s linear infinite; } .pole { animation: wobble 5s ease-in-out infinite; transform-origin: 0 0; }
+  .f { animation: fall 9s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { *, .f { animation-play-state: paused !important; } }
+</style>
+
+<!-- The painted background -->
+<rect width="1200" height="500" fill="url(#sky)"/>
+<g filter="url(#soft)"><path class="glow" d="M120 40C260 0 330 110 480 60S720 10 860 80L850 190C720 120 610 190 470 170S260 130 110 180Z" fill="url(#aur)"/><path class="glow b" d="M620 30C760 90 880-10 1060 50L1080 170C930 110 800 190 640 140Z" fill="url(#aur)"/></g>
+<g fill="#fff"><circle cx="70" cy="50" r="2"/><circle cx="230" cy="90" r="1.500"/><circle cx="395" cy="32" r="2"/><circle cx="560" cy="110" r="1.500"/><circle cx="700" cy="36" r="2"/><circle cx="905" cy="26" r="1.500"/><circle cx="1010" cy="104" r="2"/><circle cx="1150" cy="54" r="2"/><circle cx="150" cy="132" r="1.500"/></g>
+<circle cx="800" cy="300" r="190" fill="url(#sun)"/>
+<g><path d="M0 300L70 226L112 252L168 190L236 262L282 240L360 300Z" fill="#a9c4e6"/><path d="M168 190L236 262L210 300L150 300L180 246Z" fill="#84a5d3"/><path d="M70 226L112 252L96 300L50 300Z" fill="#8fb0da"/>
+<path d="M880 300L950 214L990 236L1048 168L1120 250L1200 226V300Z" fill="#b6cdec"/><path d="M1048 168L1120 250L1098 300L1036 300L1062 236Z" fill="#8eaedb"/><path d="M520 300L566 262L600 276L640 300Z" fill="#c6d8f0"/></g>
+<rect y="298" width="1200" height="202" fill="url(#sea)"/>
+<g class="tide" fill="none" stroke="#d5f3f5" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M20 322q10-7 20 0t20 0M180 314q10-7 20 0t20 0M420 326q10-7 20 0t20 0M610 316q10-7 20 0t20 0M770 330q10-7 20 0t20 0M900 318q10-7 20 0t20 0M1060 334q10-7 20 0t20 0M1220 322q10-7 20 0t20 0M980 480q10-7 20 0t20 0M1120 474q10-7 20 0t20 0"/></g>
+
+<!-- The ice that they are on -->
+<path d="M-20 372C90 340 210 356 330 350C500 340 640 352 770 348C850 346 902 356 934 378C950 392 936 404 948 420L930 520H-20Z" fill="url(#snow)"/>
+<path d="M948 420C936 404 950 392 934 378C926 394 905 402 912 424C918 446 894 470 900 520H930Z" fill="#8fbfe0"/>
+<path class="line" style="stroke-width:4" d="M-20 372C90 340 210 356 330 350C500 340 640 352 770 348C850 346 902 356 934 378C950 392 936 404 948 420L934 510"/>
+<g fill="none" stroke="#a7cce6" stroke-width="4" stroke-linecap="round"><path d="M360 398h70M452 406h32M640 392h54M180 470h90M560 478h110M760 460h60M700 412h20"/></g>
+<path d="M-10 392C50 366 110 372 150 396C190 384 250 384 282 404C240 420 60 424-10 414Z" fill="#fff"/><path d="M-10 404C70 392 200 396 282 404C240 420 60 424-10 414Z" fill="#cfe4f4"/>
+
+<!-- The blackboard, where three zeros are missing -->
+<g transform="translate(150 246) rotate(-5)">
+  <path class="ink" d="M-84 60L-106 172L-92 174L-64 60ZM84 60L108 166L94 170L64 60Z" fill="#a2673a"/>
+  <rect class="ink" x="-138" y="-92" width="276" height="164" rx="7" fill="#c98a4b"/><path d="M-133 56H133V68H-133Z" fill="#9b6233"/>
+  <rect x="-122" y="-77" width="244" height="132" fill="#2f5a4c" stroke="#2b2140" stroke-width="4"/><path d="M-120-75H120L-120 40Z" fill="#3b6d5c"/>
+  <path d="M-104 30C-60 14-30 44 20 28S90 40 108 26" fill="none" stroke="#7fa596" stroke-width="10" opacity=".35" stroke-linecap="round"/>
+  <g class="chalk"><path d="M-93-46L-108-10H-80M-86-34V8"/><path d="M-58-42C-72-42-74 6-58 6S-44-42-58-42Z"/><path d="M-20-42C-34-42-36 6-20 6S-6-42-20-42Z"/><path d="M12-42C-2-42-4 6 12 6S26-42 12-42Z"/><path d="M44-42C30-42 28 6 44 6S58-42 44-42Z"/></g>
+  <g class="chalk gap" style="stroke-width:4;stroke-dasharray:3 9"><path d="M74-34C64-34 62 4 74 4S84-34 74-34ZM93-34C84-34 82 4 93 4S103-34 93-34ZM111-34C103-34 101 4 111 4"/></g>
+  <path class="ink" d="M40 66H92V74H40Z" fill="#f1d6a4" style="stroke-width:3.500"/><path d="M50 66v-6h18v6" fill="#fff" stroke="#2b2140" stroke-width="3"/>
+</g>
+
+<!-- The telephone that won't stop -->
+<g transform="translate(336 366)">
+  <ellipse cx="0" cy="40" rx="50" ry="10" fill="#5e8fb8" opacity=".35"/>
+  <path class="ink" d="M-40 38L-34 4H34L40 38Z" fill="#cfe8f8"/><path d="M-37 36L-33 18C-10 26 12 20 36 30L37 36Z" fill="#9cc7e6"/>
+  <g class="ring">
+    <path class="ink" d="M-26 2V-62C-26-76 26-76 26-62V2Z" fill="#b5713c"/><path d="M-23 0V-60C-20-68-10-70-8-68V0Z" fill="#8c5229"/>
+    <circle class="ink" cx="-10" cy="-54" r="9" fill="#f7cf5e" style="stroke-width:3.500"/><circle class="ink" cx="12" cy="-54" r="9" fill="#f7cf5e" style="stroke-width:3.500"/>
+    <path class="ink" d="M-8-30H8L16-14H-16Z" fill="#3c3350" style="stroke-width:3.500"/>
+    <path class="line" style="stroke-width:3.500" d="M26-26C44-28 40 0 50 10S66 22 58 32"/><path class="ink" d="M50 24L70 34L66 46L46 34Z" fill="#3c3350" style="stroke-width:3.500"/>
+  </g>
+  <g class="marks" fill="none" stroke="#e2573f" stroke-width="5" stroke-linecap="round"><path d="M-36-78L-50-92M-42-62L-60-66M34-80L46-96M42-64L60-70M0-84V-104"/></g>
+</g>
+
+<!-- J.-T. Maston. His near arm is the one with the hook. -->
+<g transform="translate(520 446)">
+  <ellipse cx="6" cy="4" rx="84" ry="12" fill="#5e8fb8" opacity=".38"/>
+  <g fill="none" stroke="#8fbfe0" stroke-width="5" stroke-linecap="round"><path d="M-86-6h-34M-78-26h-50M-92 10h-22"/></g>
+  <g class="slip">
+    <g transform="translate(18 0)"><g class="leg b"><path class="ink" d="M-13-72H13L11-30H-9Z" fill="#4b5a86"/><g class="shin"><path class="ink" d="M-10-40H11L9-10H-8Z" fill="#4b5a86"/><path class="ink" d="M-11-14H11C12-8 32-8 34 6H-12Z" fill="#4a3040"/></g></g></g>
+    <g class="bob">
+      <!-- The far arm, with the net -->
+      <g class="net">
+        <path class="line" style="stroke-width:12" d="M74-176L150-300"/><path d="M74-176L150-300" fill="none" stroke="#d99a55" stroke-width="5" stroke-linecap="round"/>
+        <path class="ink" d="M150-300C176-262 226-262 236-238C262-280 236-344 200-352C166-356 140-330 150-300Z" fill="#fff" fill-opacity=".55" style="stroke-width:3.500"/>
+        <path d="M160-306C190-284 214-276 238-262M168-326C196-308 222-300 244-288M186-344C190-318 188-290 184-272M212-350C216-322 214-296 210-262M156-318C160-300 164-288 170-278" fill="none" stroke="#6f7ca6" stroke-width="2.500"/>
+        <ellipse class="line" cx="177" cy="-328" rx="36" ry="17" transform="rotate(-46 177 -328)" style="stroke-width:6"/>
+        <path class="ink" d="M14-154C40-160 62-172 76-192L94-174C78-146 54-130 28-124Z" fill="#8e2f45"/>
+        <path class="ink" d="M68-190C74-200 88-196 98-180C104-168 92-162 84-168Z" fill="#fff3dd"/><circle class="ink" cx="88" cy="-188" r="12" fill="#f6c9a2"/>
+      </g>
+      <g class="scarf"><path class="ink" d="M-20-164C-54-176-74-150-112-164C-122-152-116-138-104-134C-74-128-54-148-20-142Z" fill="#f2b632"/><path d="M-104-138C-74-130-54-150-22-146L-22-152C-54-156-74-140-108-150Z" fill="#cf8d1c"/><path class="line" style="stroke-width:3.500" d="M-112-160l-14-2M-114-148l-14 4"/></g>
+      <g class="tail"><path class="ink" d="M-34-96C-66-88-84-60-92-36C-70-34-48-44-30-58Z" fill="#8e2f45"/></g>
+      <!-- The coat -->
+      <path d="M-36-156C-66-122-70-74-46-58L46-58C74-74 68-124 40-158Z" fill="#c4435a"/>
+      <g clip-path="url(#cBody)"><path d="M-80-170C-26-150-52-84 20-50L-80-40Z" fill="#8e2f45"/><path d="M44-140C56-122 58-100 54-86" fill="none" stroke="#e57a86" stroke-width="8" stroke-linecap="round"/></g>
+      <path class="line" d="M-36-156C-66-122-70-74-46-58L46-58C74-74 68-124 40-158"/>
+      <path class="line" style="stroke-width:3.500" d="M34-152C44-124 44-90 36-60"/><circle cx="48" cy="-118" r="5" fill="#f7cf5e" stroke="#2b2140" stroke-width="3"/><circle cx="50" cy="-94" r="5" fill="#f7cf5e" stroke="#2b2140" stroke-width="3"/>
+      <path class="ink" d="M-52-70C-40-60-26-72-12-62S20-70 32-62S54-72 60-66C66-54 60-44 50-46S26-42 14-46S-16-42-28-46S-50-40-56-50S-60-70-52-70Z" fill="#fff3dd"/>
+      <path d="M-54-52C-40-44-20-50-4-48S40-50 58-54C56-46 50-46 50-46S26-42 14-46S-16-42-28-46S-50-40-54-52Z" fill="#dcc5b0"/>
+      <!-- The head -->
+      <path d="M-40-206C-44-246-14-262 14-260C48-258 62-232 58-204C56-172 34-156 8-156C-22-156-38-174-40-206Z" fill="#f9d0aa"/>
+      <g clip-path="url(#cHead)"><path d="M-50-270C-20-240-34-180 24-150L-60-150Z" fill="#e2a27f"/><ellipse cx="24" cy="-194" rx="12" ry="8" fill="#f38f7e" opacity=".75"/></g>
+      <path class="line" d="M-40-206C-44-246-14-262 14-260C48-258 62-232 58-204C56-172 34-156 8-156C-22-156-38-174-40-206Z"/>
+      <path class="ink" d="M-34-226C-54-218-60-190-44-172C-38-158-18-150 2-156C-10-170-14-186-10-204C-20-206-26-214-24-228Z" fill="#e8762d"/><path d="M-46-176C-38-160-18-152 0-157C-12-164-22-176-24-190C-34-186-42-180-46-176Z" fill="#b9521c"/>
+      <path class="ink" d="M-18-216C-32-222-34-196-18-196C-10-196-8-212-18-216Z" fill="#f9d0aa" style="stroke-width:4"/>
+      <path class="ink" d="M14-178C24-182 42-182 50-178C52-160 40-148 28-150C16-152 12-164 14-178Z" fill="#5a1f38" style="stroke-width:4"/><path d="M19-161C26-168 40-168 44-162C40-150 24-150 19-161Z" fill="#ef6f82"/>
+      <g class="blink"><ellipse cx="24" cy="-220" rx="12.500" ry="16" fill="#fff" stroke="#2b2140" stroke-width="4"/><ellipse cx="49" cy="-220" rx="11" ry="15" fill="#fff" stroke="#2b2140" stroke-width="4"/><ellipse cx="29" cy="-218" rx="4.500" ry="7" fill="#2b2140"/><ellipse cx="53" cy="-218" rx="4.500" ry="7" fill="#2b2140"/><circle cx="31" cy="-222" r="2" fill="#fff"/><circle cx="55" cy="-222" r="2" fill="#fff"/></g>
+      <path d="M8-240C14-250 26-250 32-243M44-245C50-252 60-249 63-241" fill="none" stroke="#b9521c" stroke-width="8" stroke-linecap="round"/>
+      <path class="ink" d="M40-212C58-218 78-212 78-198C78-184 58-182 42-190Z" fill="#f6a98c"/><path d="M62-207c6-1 10 2 10 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <g class="tash"><path class="ink" d="M44-194C30-204 8-198 0-182C-6-170-20-170-26-178C-26-160-6-152 10-158C26-162 38-170 46-180C56-168 72-164 86-172C98-180 100-194 96-202C90-192 82-192 76-196C66-204 54-202 44-194Z" fill="#f08a3c"/><path d="M-24-174C-20-160-4-155 10-160C26-164 38-172 46-183C56-172 72-168 84-174C70-160 54-162 46-174C38-164 26-156 10-154C-6-150-24-158-24-174Z" fill="#b9521c"/></g>
+      <g class="hat"><path d="M-30-250L-42-330C-20-344 34-344 54-332L46-250C24-240-10-240-30-250Z" fill="#4a3f78"/><g clip-path="url(#cHat)"><path d="M-50-340L-18-338C-20-300-16-270-4-240L-40-240Z" fill="#2f2752"/><path d="M36-326L32-282" stroke="#8478bd" stroke-width="8" stroke-linecap="round"/><path d="M-40-278C-10-266 26-266 56-278V-254C26-244-10-244-40-254Z" fill="#e2573f"/></g><path class="line" d="M-30-250L-42-330C-20-344 34-344 54-332L46-250"/>
+        <path class="ink" d="M-58-254C-30-268 46-268 76-252C70-236 34-236 8-236S-54-236-58-254Z" fill="#4a3f78"/><path d="M-52-248C-20-240 30-242 68-246C50-238 30-238 8-238S-44-240-52-248Z" fill="#2f2752"/></g>
+      <!-- The near arm, with the hook -->
+      <g class="arm">
+        <path class="ink" d="M-20-148C-4-164 18-154 28-138C44-126 66-122 84-124L88-98C58-90 20-94-4-114C-20-124-28-136-20-148Z" fill="#c4435a"/><path d="M-18-128C2-104 40-98 86-102L87-98C58-92 20-95-4-114Z" fill="#8e2f45"/>
+        <path class="ink" d="M80-130C90-134 98-126 98-112C100-98 92-90 84-92C76-98 74-124 80-130Z" fill="#fff3dd"/>
+        <path class="line" style="stroke-width:14" d="M100-112H112C136-114 146-138 130-148C122-152 114-146 116-138"/><path d="M100-112H112C136-114 146-138 130-148C122-152 114-146 116-138" fill="none" stroke="#c9d3df" stroke-width="6" stroke-linecap="round"/><path d="M104-114H113C130-116 138-128 134-140" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g transform="translate(-10 0)"><g class="leg"><path class="ink" d="M-14-74H14L12-30H-9Z" fill="#6377ad"/><path d="M-11-72H-2L0-32H-7Z" fill="#4b5a86"/><g class="shin"><path class="ink" d="M-10-40H12L9-10H-8Z" fill="#6377ad"/><path class="ink" d="M-11-14H11C12-8 32-8 34 6H-12Z" fill="#6b4256"/><path d="M-9 1H31" stroke="#4a3040" stroke-width="5"/></g></g></g>
+  </g>
+</g>
+
+<!-- The first zero hops -->
+<g transform="translate(716 408)">
+  <ellipse class="shade" cx="0" cy="28" rx="44" ry="8" fill="#3f6f9c" opacity=".3"/>
+  <g class="hop"><path class="line" d="M-16 0C-20 12-24 16-18 24M16 0C20 12 24 16 18 24"/><path class="ink" d="M-30 26C-30 16-12 16-10 26ZM10 26C12 16 30 16 32 26Z" fill="#e2573f"/>
+    <path class="line" d="M-44-50C-62-58-66-76-60-90M44-50C62-58 68-74 62-92"/><circle class="ink" cx="-60" cy="-94" r="8" fill="#e2573f" style="stroke-width:4"/><circle class="ink" cx="62" cy="-96" r="8" fill="#e2573f" style="stroke-width:4"/>
+    <use href="#zero"/><use href="#shut"/>
+    <path class="line" style="stroke-width:7" d="M-40-86C-38-128 38-128 40-86"/><circle class="ink" cx="-44" cy="-80" r="12" fill="#e2573f" style="stroke-width:4"/><circle class="ink" cx="44" cy="-80" r="12" fill="#e2573f" style="stroke-width:4"/>
+  </g>
+</g>
+
+<!-- The second skates -->
+<g transform="translate(862 440)">
+  <ellipse cx="0" cy="30" rx="44" ry="7" fill="#3f6f9c" opacity=".3"/>
+  <g class="skate"><path class="line" d="M-6 0C-8 10-6 16-6 22M18-4C32 4 46 2 54-10"/><path class="ink" d="M-20 24C-20 14-2 14 8 24Z" fill="#5b4b9a" style="stroke-width:4"/><path class="line" style="stroke-width:4;stroke:#5f6f86" d="M-24 31H8C13 31 14 28 14 26"/><path class="ink" d="M48-4C52-18 64-20 68-12L60 2Z" fill="#5b4b9a" style="stroke-width:4"/><path class="line" style="stroke-width:4;stroke:#5f6f86" d="M58 8L76-14"/>
+    <path class="line" d="M-44-46C-60-44-74-52-82-62M44-50C60-52 72-62 78-74"/>
+    <use href="#zero"/><use href="#eyes"/>
+    <path class="ink" d="M-37-14C-14 4 16 4 38-16L41-4C18 16-16 16-40-1Z" fill="#46b08c" style="stroke-width:4"/><path class="ink" d="M-34 0C-52 4-58 16-76 14L-72 28C-52 30-40 20-24 8Z" fill="#46b08c" style="stroke-width:4"/>
+  </g>
+</g>
+
+<!-- The third got away, to the Pole, which has moved by three microns -->
+<g transform="translate(1064 398)"><g class="float">
+  <path class="ink" d="M-104 26C-70 10 70 8 112 24C120 40 90 60 60 62H-56C-86 60-112 44-104 26Z" fill="#fff"/><path d="M-102 34C-70 46 70 44 113 32C116 44 90 60 60 60H-56C-82 58-104 46-102 34Z" fill="#9cc7e6"/>
+  <g transform="translate(66 24)"><g class="pole"><rect class="ink" x="-8" y="-188" width="16" height="190" rx="4" fill="#fff"/><path d="M-6-160L6-176V-156L-6-140ZM-6-116L6-132V-112L-6-96ZM-6-72L6-88V-68L-6-52ZM-6-28L6-44V-24L-6-8Z" fill="#e2573f"/><circle class="ink" cx="0" cy="-196" r="13" fill="#f7cf5e"/><path d="M-5-201c2-4 6-5 9-3" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/>
+    <path class="ink" d="M-70-158H26L42-140L26-122H-70Z" fill="#d99a55"/><path d="M-67-134H34L25-125H-67Z" fill="#b3743a"/>
+    <path class="line" style="stroke-width:4" d="M-58-150C-46-154-42-142-52-141C-40-141-44-126-58-131M-32-148V-128M-32-138C-30-134-20-134-18-148V-136C-18-134-16-134-14-135M-4-134V-148M-4-144C2-150 8-148 8-134M8-144C14-150 20-148 20-134"/></g></g>
+  <g transform="translate(-34 26)"><path class="line" d="M-14 0C-22 8-30 10-38 8M14 0C10 10 14 14 22 14"/><path class="ink" d="M-46 14C-52 2-40-4-34 4L-30 14ZM16 18C16 8 34 8 36 18Z" fill="#f2b632" style="stroke-width:4"/>
+    <path class="line" d="M-44-50C-56-44-58-30-46-24"/><g class="wave"><path class="line" d="M42-58C58-66 66-82 64-98"/><circle class="ink" cx="64" cy="-102" r="8" fill="#f2b632" style="stroke-width:4"/></g>
+    <g class="giggle"><use href="#zero"/><use href="#eyes"/><path class="ink" d="M-34-98C-30-134 30-134 34-98C14-108-14-108-34-98Z" fill="#f2b632"/><path d="M-31-100C-29-122-16-126-10-125C-16-118-16-110-15-106Z" fill="#cf8d1c"/><circle class="ink" cx="2" cy="-130" r="10" fill="#fff" style="stroke-width:4"/></g>
+  </g>
+</g></g>
+
+<!-- Snow in front -->
+<g opacity=".95"><use class="f" href="#flake" x="90" y="0"/><use class="f" href="#flake" x="250" style="animation-delay:-3s"/><use class="f" href="#flake" x="400" style="animation-delay:-6.500s;animation-duration:11s"/><use class="f" href="#flake" x="560" style="animation-delay:-1.500s"/><use class="f" href="#flake" x="690" style="animation-delay:-7.500s;animation-duration:12s"/><use class="f" href="#flake" x="830" style="animation-delay:-4.500s"/><use class="f" href="#flake" x="980" style="animation-delay:-2s;animation-duration:10s"/><use class="f" href="#flake" x="1130" style="animation-delay:-8s"/><use class="f" href="#flake" x="1210" style="animation-delay:-5.500s;animation-duration:13s"/><use class="f" href="#flake" x="330" style="animation-delay:-8.500s"/></g>
+</svg>

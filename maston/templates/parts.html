@@ -1,0 +1,23 @@
+{% macro verdict_mark(v, size=14) %}<span class="verdict v-{{ v }}">{{ diamond(v, size) }} {{ v }}</span>{% endmacro %}
+
+{% macro package_name(name) %}<span class="scope">{{ name.split("/")[0] }}/</span>{{ name.split("/")[1] }}{% endmacro %}
+
+{% macro kind_tag(kind) %}<span class="tag">{{ {"theory": "AnTT library", "rules": "Bazel rules"}.get(kind, "Rattle crate") }}</span>{% endmacro %}
+
+{% macro package_row(p) %}
+<li>
+  <div class="line">
+    <a class="name" href="/p/{{ p.name }}">{{ package_name(p.name) }}</a>
+    {{ kind_tag(p.manifest.kind) }}
+    <span class="quiet small mono">{{ p.version }}</span>
+    <span class="end small">{% if p.builtin %}<span class="quiet">with the toolchain</span>{% else %}{{ verdict_mark(p.verdict) }}{% endif %}</span>
+  </div>
+  <p>{{ p.manifest.description }}</p>
+  <p class="quiet small">{{ p.theorems|n }} theorem{{ "" if p.theorems == 1 else "s" }}{% if p.manifest.kind != "theory" %}, {{ p.stats.contracts|n }} function{{ "" if p.stats.contracts == 1 else "s" }} with contracts{% endif %}{% if p.dependents %}, used by {{ p.dependents }} package{{ "" if p.dependents == 1 else "s" }}{% endif %}</p>
+</li>
+{% endmacro %}
+
+{% macro clause_lines(clauses, statement) %}
+{% for word, label, text in clauses %}<p class="st"><b>{{ word }}{% if label %} {{ label }}{% endif %}</b> {{ statement(text) }}</p>
+{% endfor %}
+{% endmacro %}

@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% set here = "/p/" ~ package.name ~ "/" ~ row.version %}
+{% set theory = manifest.kind == "theory" %}
+{% set rules = manifest.kind == "rules" %}
+{% set theories = manifest.get("theories", {}) %}
+{% block main %}
+<div class="wrap">
+  <header class="head">
+    <h1>{% if rules %}<span class="scope">{{ package.scope }}/</span>{% else %}<a class="scope" href="/p/{{ package.scope }}">{{ package.scope }}/</a>{% endif %}{{ package.crate }} <span class="quiet mono" style="font-weight:400;font-size:.55em">{{ row.version }}</span> {{ parts.kind_tag(manifest.kind) }}</h1>
+    <p>{{ manifest.description }}</p>
+    {% if theory %}<p class="quiet">It works on any machine: it has no code, foreign functions or target.</p>{% endif %}
+    {% if row.yanked %}<p class="v-failed"><strong>Yanked:</strong> {{ row.yanked }}</p>{% endif %}
+    {% if row.version != package.latest %}<p>This isn't the latest version. <a href="/p/{{ package.name }}">See {{ package.latest }}</a>.</p>{% endif %}
+  </header>
+  <div class="page">
+    <div>
+      <nav class="tabs" aria-label="Package">
+        {% for key, label in [("readme", "Readme"), ("promises", "Promises"), ("dependencies", "Dependencies"), ("versions", "Versions")] if not rules or key in ("readme", "versions") %}<a href="{{ here }}?view={{ key }}"{% if view == key %} class="on" aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+      </nav>
+      {% if view == "promises" and not rules %}
+        <p class="quiet">{% if theory %}What others can rely on: its public statements and definitions.{% else %}What other crates can rely on: contracts, the definitions that they name, and exported lemmas.{% endif %} Links match names, not meanings.</p>
+        {% if contents and not module %}
+        <p class="quiet">It exports {{ contents|sum(attribute="items")|n }} items in {{ contents|length|n }} modules. <a href="/theorems?package={{ package.name }}">Search them</a>, or choose a module.</p>
+        <ul class="modules">{% for it in contents %}<li><a class="mono" href="{{ here }}?view=promises&amp;module={{ it.module|urlencode }}">{{ it.module }}</a> <span class="quiet">{{ it["items"]|n }}</span></li>{% endfor %}</ul>
+        {% elif contents %}<p class="quiet"><a href="{{ here }}?view=promises">All modules</a></p>{% endif %}
+        {% if module == "@" and static %}<section class="group"><h2>@TITLE@</h2>
+@ITEMS@</section>
+        {% endif %}{% for module, items in modules.items() %}
+        <section class="group"><h2>{{ module }}</h2>
+          {% for it in items %}
+          <article class="item" id="{{ it.module }}.{{ it.name }}">
+            <div class="line"><span class="title"><a href="{{ item_url(it) }}">{{ it.name }}</a></span><span class="kind">{{ it.kind }}</span></div>
+            <p class="st">{{ statement(it.statement, it.name) }}</p>
+            {{ parts.clause_lines(clauses(it.clauses), statement) }}
+            {% if it.doc %}<p class="quiet small">{{ it.doc|comment }}</p>{% endif %}
+            {% if static and it.source and it.kind != "function" %}<details class="small"><summary>{{ "Proof" if it.kind == "theorem" else "Definition" }}</summary><pre>{{ code(it.source, it.file) }}</pre></details>{% endif %}
+          </article>
+          {% endfor %}
+        </section>
+        {% else %}{% if not contents %}<p>This package exports nothing.</p>{% endif %}{% endfor %}
+      {% elif view == "dependencies" and not rules %}
+        {% set crates = needs|rejectattr("needs", "in", theories)|list %}
+        {% set libraries = needs|selectattr("needs", "in", theories)|list %}
+        {% if not theory %}
+        <h2>Needs</h2>
+        {% if crates %}<table class="table"><thead><tr><th>Package</th><th>At least</th><th>Used by</th></tr></thead><tbody>
+        {% for d in crates %}<tr><td><a href="/p/{{ d.needs }}/{{ d.least }}">{{ d.needs }}</a></td><td>{{ d.least }}</td><td>{{ "its tests" if d.test else "the crate" }}</td></tr>{% endfor %}
+        </tbody></table>{% else %}<p>Only Rattle's standard library{{ ", among crates" if libraries }}.</p>{% endif %}
+        {% endif %}
+        {% if theory or libraries %}
+        <h2{% if not theory %} style="margin-top:32px"{% endif %}>{{ "Needs" if theory else "AnTT libraries that it uses" }}</h2>
+        {% if libraries %}<table class="table"><thead><tr><th>AnTT library</th><th>At least</th></tr></thead><tbody>
+        {% for d in libraries %}<tr><td><a href="/p/{{ d.needs }}/{{ d.least }}">{{ d.needs }}</a></td><td>{{ d.least }}</td></tr>{% endfor %}
+        </tbody></table>{% else %}<p>No published AnTT library.</p>{% endif %}
+        {% endif %}
+        {% if theory %}<p class="quiet">{% if manifest.antt %}Of AnTT's own libraries it mounts <span class="mono">{{ manifest.antt|join(", ") }}</span>.{% else %}It mounts none of AnTT's own libraries.{% endif %}</p>{% endif %}
+        {% if resolved %}<h2 style="margin-top:32px">Everything below it</h2><p class="quiet">The versions that Bazel picks for this package alone.</p>
+        <ul class="rows">{% for d in resolved %}<li class="line"><a href="/p/{{ d.name }}/{{ d.version }}">{{ d.name }}</a><span class=" quiet">{{ d.version }}</span><span class="end small">{{ parts.verdict_mark(d.verdict) }}</span></li>{% endfor %}</ul>{% endif %}
+        <h2 style="margin-top:32px">Used by</h2>
+        <ul class="rows">{% for d in dependents %}<li class="line"><a href="/p/{{ d.package }}">{{ d.package }}</a><span class=" quiet">{{ d.version }}</span>{% if d.test %}<span class="end small quiet">its tests</span>{% endif %}</li>{% else %}<li class="quiet">No published package yet.</li>{% endfor %}</ul>
+      {% elif view == "versions" %}
+        <table class="table"><thead><tr><th>Version</th><th>Published</th>{% if not rules %}<th>Verdict</th><th>{{ "Interface" if theory else "Contracts" }}</th>{% endif %}</tr></thead><tbody>
+        {% for v, state in versions %}{% set rec = record_of(v) %}<tr><td><a href="/p/{{ package.name }}/{{ v.version }}">{{ v.version }}</a>{% if v.yanked %} <span class="v-failed small">yanked</span>{% endif %}</td><td>{{ ago(v.published) }} by {{ v.publisher }}</td>{% if not rules %}<td>{{ parts.verdict_mark(state) }}</td><td class="mono">{{ (rec.interface_sha256 if theory else rec.contracts_sha256)[:12] if rec else "" }}</td>{% endif %}</tr>{% endfor %}
+        </tbody></table>
+        {% if theory %}<p class="quiet small">Two versions with the same interface fingerprint have the same statements and open definitions. Their proofs may differ.</p>
+        {% elif not rules %}<p class="quiet small">Two proved versions with the same contract fingerprint promise the same things, so changing from one to the other can't break a dependent's proof.</p>{% endif %}
+      {% else %}
+        <div class="prose">{% if row.readme %}{{ readme }}{% else %}<p class="quiet">This package has no README.{% if not rules %} <a href="{{ here }}?view=promises">Read what it promises</a>.{% endif %}</p>{% endif %}</div>
+      {% endif %}
+    </div>
+    <aside class="v-{{ "pending" if rules else verdict }}">
+      <section>
+        {% if rules %}<p>The Bazel rules that Maston's crates and AnTT libraries are built with. Maston gives it no verdict.</p>
+        {% elif package.builtin %}<p class="verdict">{{ diamond("proved", 18) }} toolchain</p><p>Comes with Rattle, and is indexed here so that you can search it. There is nothing to add.</p>
+        {% else %}<p class="verdict">{{ diamond(verdict, 18) }} {{ verdict }}</p>
+        <p>{{ (THEORY_VERDICTS if theory else VERDICTS)[verdict] }}</p>
+        {% if record %}
+        {% if record.axioms %}<p><strong>Axioms</strong></p><pre>{{ record.axioms|join("\n") }}</pre>{% endif %}
+        {% if record.unproved_modules %}<p><strong>Unproved modules</strong></p><pre>{{ record.unproved_modules|join("\n") }}</pre>{% endif %}
+        <dl>{% if theory %}<dt>Rattle crates</dt><dd>{{ {"pass": "can use it", "fail": "can't use it"}.get(record.steps.get("crates"), "not tried") }}</dd>{% if record.extensions %}<dt>Native extensions</dt><dd class="mono">{{ record.extensions|join(", ") }}</dd>{% endif %}{% else %}<dt>Tests</dt><dd>{{ {"pass": "passed", "fail": "failed", "none": "none in the crate"}.get(record.steps.get("tests"), "not run") }}</dd>{% endif %}<dt>Rattle</dt><dd class="mono">{{ record.rattle[:10] }}</dd><dt>Checked</dt><dd>{{ record.started[:10] }}</dd><dt>Took</dt><dd>{{ record.seconds|round|int }} s</dd></dl>
+        {% if record.log_tail %}<details><summary>What went wrong</summary><pre>{{ record.log_tail }}</pre></details>{% endif %}
+        {% endif %}{% endif %}
+      </section>
+      {% if not package.builtin %}
+      <section><h2>Use it</h2>
+        {% if rules %}<p>There is nothing to add: Maston writes it into each package's <span class="mono">MODULE.bazel</span>.</p>
+        {% elif theory %}<pre>maston add {{ package.name }}</pre>
+        <p class="quiet">then import from it:</p>
+        <pre>from {{ library }} use …</pre>
+        <p class="quiet">A Rattle crate that uses it has, in BUILD.bazel:</p>
+        <pre>theories = ["@{{ module_id }}//:{{ package.crate }}"]</pre>
+        {% else %}<pre>maston add {{ package.name }}</pre>
+        <p class="quiet">or in MODULE.bazel and deps:</p>
+        <pre>bazel_dep(name = "{{ module_id }}", version = "{{ row.version }}")
+
+"@{{ module_id }}//:{{ package.crate }}"</pre>{% endif %}
+      </section>
+      {% if theory %}
+      <section><h2>What to review</h2>
+        <p>Its statements, and the definitions that they name: those are what you rely on. AnTT checks the proofs, so you can skip them. It has {{ stats.code_lines|n }} lines of AnTT in all.</p>
+      </section>
+      {% elif not rules %}
+      {% set to_read = stats.spec_lines + stats.lemma_lines %}{% set total = to_read + stats.proof_lines %}
+      {% if total %}<section><h2>What to review</h2>
+        <div class="read" aria-hidden="true"><i style="flex:{{ to_read }}"></i><i class="skip" style="flex:{{ stats.proof_lines }}"></i></div>
+        <p>Contracts, and what they cite in {{ to_read|n }} lines of specs and lemmas. AnTT checks the other {{ stats.proof_lines|n }} lines, in proofs/, so you can skip them.</p>
+      </section>{% endif %}
+      {% endif %}
+      {% endif %}
+      <section><h2>About</h2>
+        <dl>{% if theory %}<dt>Library name</dt><dd class="mono">{{ library }}</dd><dt>Theorems</dt><dd>{{ stats.theorem|n }}</dd><dt>AnTT</dt><dd>{{ stats.code_lines|n }} lines</dd>{% elif not rules %}<dt>Theorems</dt><dd>{{ stats.theorem|n }}</dd><dt>Contracts</dt><dd>{{ stats.contracts|n }}</dd><dt>Code</dt><dd>{{ stats.code_lines|n }} lines</dd>{% endif %}<dt>License</dt><dd>{{ manifest.license }}</dd>{% if not package.builtin %}<dt>Size</dt><dd>{{ (row.size / 1024)|round|int }} KB</dd>{% if not static %}<dt>Downloads</dt><dd>{{ row.downloads|n }}</dd>{% endif %}<dt>Published</dt><dd>{{ ago(row.published) }}</dd>{% endif %}</dl>
+        {% if manifest.repository %}<p><a href="{{ manifest.repository }}" rel="nofollow noopener">Repository</a></p>{% endif %}
+        {% if not rules %}<form action="/theorems"><input type="hidden" name="package" value="{{ package.name }}"><input type="search" name="q" placeholder="search this package" aria-label="Search this package's theorems"></form>{% endif %}
+      </section>
+    </aside>
+  </div>
+</div>
+{% endblock %}

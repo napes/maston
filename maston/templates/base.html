@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}{% if title != "Maston" %} · Maston{% endif %}</title>
+<link rel="stylesheet" href="/static/maston.css">
+{% if static %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<script defer src="/static/site.js"></script>
+{% endif %}
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">{{ diamond("proved", 20) }}Maston</a>
+  <nav>
+    <a href="/packages"{% if tab == "packages" %} class="on"{% endif %}>Packages</a>
+    <a href="/theorems"{% if tab == "theorems" %} class="on"{% endif %}>Theorems</a>
+    <a href="/guide"{% if tab == "guide" %} class="on"{% endif %}>Guide</a>
+  </nav>
+  {% block search %}<form action="/theorems"><input type="search" name="q" value="{{ q if tab == "theorems" else "" }}" placeholder="reverse ++" aria-label="Search theorems"></form>{% endblock %}
+</div></header>
+<main>{% block main %}{% endblock %}</main>
+<footer><div class="wrap">Maston is a prototype. It isn't an official part of Rattle.</div></footer>
+</body>
+</html>

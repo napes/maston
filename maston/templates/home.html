@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% block search %}{% endblock %}
+{% block main %}
+<section class="hero"><div class="wrap">
+  <h1>Rattle code and the theorems about it</h1>
+  <p>Search {{ totals.theorems|n }} theorems and {{ totals.contracts|n }} function contracts by the symbols they mention. Add the package you find to your build, which proves it again.</p>
+  <form class="ask" action="/theorems"><input type="search" name="q" placeholder="reverse ++" aria-label="Search theorems by the symbols they mention" autofocus><button>Search theorems</button></form>
+  <div class="tries"><span class="quiet">For example</span>
+    <a class="mono" href="/theorems?q=drop+drop">drop drop</a><a class="mono" href="/theorems?q=length+%2B%2B">length ++</a><a class="mono" href="/theorems?q=specs.decode">specs.decode</a><a class="mono" href="/theorems?q=2+%5E+%25">2 ^ %</a>
+  </div>
+</div></section>
+<figure class="zeros"><img src="/static/zeros.svg" width="1200" height="500" alt="A cartoon: on the Arctic ice, J.-T. Maston runs after three laughing chalk zeros with a net. His blackboard says 40 000, with three gaps, and a signpost at the Pole says 3 µm.">
+  <figcaption>In Jules Verne's <cite>Sans dessus dessous</cite>, J.-T. Maston computes how to shift the Earth's axis. The telephone rings, and he drops three zeros. A commission checks his formulas and never looks at the number they start from. The Pole moves three microns. So every package here says what it assumes.</figcaption>
+</figure>
+{% if band %}
+<section class="band" aria-label="Every package"><div class="wrap">
+  {% for p, size in band %}<a href="/p/{{ p.name }}" title="{{ p.name }}: {{ p.verdict }}, {{ p.theorems }} theorems">{{ diamond(p.verdict, size) }}</a>{% endfor %}
+  <p class="quiet">Every published package. A diamond is larger with more theorems, and filled once Maston has proved the package.</p>
+</div></section>
+{% endif %}
+<div class="wrap two">
+  <section><h2>Most used</h2><ul class="rows">{% for p in relied %}{{ parts.package_row(p) }}{% else %}<li class="quiet">Nothing is published yet.</li>{% endfor %}</ul></section>
+  <section><h2>Newest</h2><ul class="rows">{% for p in recent %}{{ parts.package_row(p) }}{% else %}<li><a href="/guide#publish">Publish the first package</a></li>{% endfor %}</ul></section>
+</div>
+{% endblock %}

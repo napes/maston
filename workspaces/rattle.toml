@@ -1,0 +1,25 @@
+[workspace]
+scope = "rattle"
+version = "0.1.1"
+license = "Apache-2.0"
+license_files = ["LICENSE"]
+repository = "https://github.com/anthropics/rattle"
+rattle = "3237c1496bb7566637d2bacf51c67d8c984d4e56"
+root = "../../rattle/rattle"
+bazel_std = "//library/std"
+
+[members]
+chunks = "examples/chunks"
+darboux = "examples/ray_tracer/darboux"
+lemmas = "examples/zlib/lemmas"
+format = "examples/zlib/format"
+bytes = "examples/zlib/bytes"
+common = "examples/zlib/common"
+
+[details]
+chunks = { description = "Runs a closure on each chunk of a slice, in parallel, with the closure's contract for every chunk" }
+darboux = { description = "An integral for functions that jump, shown to agree with AnTT's on continuous ones", keywords = ["analysis", "integral"] }
+lemmas = { description = "Lemmas about the zlib format, and about vectors for proofs of assembly", keywords = ["zlib"] }
+format = { description = "The zlib format, defined by a slow decoder", keywords = ["zlib", "compression"] }
+bytes = { description = "Wide loads and stores in a slice of bytes", keywords = ["zlib"] }
+common = { description = "What the zlib decoders and block writers share", keywords = ["zlib"] }

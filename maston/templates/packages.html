@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% block search %}{% endblock %}
+{% block main %}
+<div class="wrap">
+  <header class="head">
+    <h1>{% if scope %}{{ scope }}{% else %}Packages{% endif %}</h1>
+    {% if scope %}<p class="quiet">Everything published in this namespace.</p>{% endif %}
+    <form class="filters" action="/packages">{% if scope %}<input type="hidden" name="scope" value="{{ scope }}">{% endif %}<input type="search" name="q" value="{{ q }}" placeholder="name, description or keyword" aria-label="Search packages"><select name="kind" aria-label="Kind of package">{% for value, label in [("", "any kind"), ("library", "Rattle crates"), ("theory", "AnTT libraries")] %}<option value="{{ value }}"{% if value == kind|default("") %} selected{% endif %}>{{ label }}</option>{% endfor %}</select><button>Search</button></form>
+  </header>
+  <ul class="rows"{% if static %} id="packages"{% endif %}>{% for p in packages %}{{ parts.package_row(p) }}{% else %}<li>No package matches. {% if q %}<a href="/theorems?q={{ q|urlencode }}">Search theorems for “{{ q }}”</a>{% endif %}</li>{% endfor %}</ul>
+  <p>&nbsp;</p>
+</div>
+{% endblock %}
