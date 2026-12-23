@@ -1,0 +1,11 @@
+[Unit]
+Description=Maston, the registry that this machine publishes to
+
+[Service]
+WorkingDirectory=%h/src/napes/maston
+ExecStart=%h/src/napes/maston/.venv/bin/maston serve --data data --port 8737
+Restart=on-failure
+Nice=10
+
+[Install]
+WantedBy=default.target

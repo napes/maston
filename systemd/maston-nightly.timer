@@ -1,0 +1,9 @@
+[Unit]
+Description=Maston, every night
+
+[Timer]
+OnCalendar=*-*-* 10:10:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

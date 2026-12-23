@@ -1,0 +1,19 @@
+[Unit]
+Description=Maston: publish, prove and put up what changed on Verne's main
+Wants=maston-site.service network-online.target
+After=maston-site.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/src/napes/maston
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# The registry answers before anything is asked of it.
+ExecStartPre=/usr/bin/curl -sf --retry 20 --retry-delay 2 --retry-connrefused -o /dev/null http://127.0.0.1:8737/api/v1/packages
+ExecStart=%h/src/napes/maston/.venv/bin/maston nightly --data data --rattle %h/src/crutcher/rattle/rattle --jobs 12
+TimeoutStartSec=4h
+# Behind this user's other services. That says nothing against other users' or root's groups: where that matters, set
+# CPUAffinity in a drop-in. The Bazel server that a run starts ends with it.
+CPUWeight=idle
+Nice=19
+CPUSchedulingPolicy=idle
+IOSchedulingClass=idle

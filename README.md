@@ -75,7 +75,19 @@ publish here, and write it again.
 tools/publish_site.sh                              # writes it and puts it on https://napes.github.io/maston
 ```
 
-The script leaves the files on the release `site`, and starts the workflow that hands them to Pages. Nothing runs on a schedule.
+The script leaves the files on the release `site`, and starts the workflow that hands them to Pages.
+
+## Every night
+
+```sh
+tools/install_nightly.sh                           # the registry as a service, and a timer for the nightly run
+systemctl --user start maston-nightly              # a run now
+journalctl --user -u maston-nightly -n 50          # what the last run did
+```
+
+`maston nightly` fetches Verne's main into a clone of its own, publishes the packages that changed, proves them, and puts the site up again.
+With nothing new it ends in seconds. If a proof fails, the public site stays as it is, and the unit shows as failed. When Verne moves to
+another Rattle it stops and says so, since everything has to be proved again: do that by hand.
 
 ## From another computer
 

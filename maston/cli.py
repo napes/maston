@@ -283,6 +283,41 @@ def update(args) -> int:
     return status
 
 
+def nightly(args) -> int:
+    from .nightly import fetch, run
+
+    here = Path(__file__).resolve().parent.parent
+    data, client = data_folder(args), Client(args.registry)
+    os.environ.setdefault("MASTON_TOKEN", (data / "token").read_text().strip() if (data / "token").is_file() else the_token())
+    rattle = rattle_path(args.rattle).resolve()
+    commit = subprocess.run(["git", "-C", str(rattle), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+
+    def tool(verne: Path, *words: str) -> int:
+        return subprocess.run([bun(), str(verne / TOOL), *words, "--registry", args.registry], check=False).returncode
+
+    def publish_rules(folder: Path) -> None:
+        import tomllib
+
+        version = tomllib.loads((folder / "maston.toml").read_text())["package"]["version"]
+        if version not in [v["version"] for v in client.package("maston/rules")["versions"]] and tool(folder.parents[4], "publish", str(folder)):
+            raise MastonError(f"can't publish maston/rules {version}")
+
+    def update_from(verne: Path) -> int:
+        words = argparse.Namespace(registry=args.registry, repository=str(verne), ref="HEAD", dry_run=False, no_verify=True, work=None, cpus=None)
+        os.environ["VERNE"] = str(verne)
+        return update(words)
+
+    def verify(verne: Path) -> int:
+        words = ["--work", str(Path(args.work).expanduser()), "--jobs", str(args.jobs), "--rattle", str(rattle), *(["--cpus", args.cpus] if args.cpus else [])]
+        return tool(verne, "verify", "--all", *words)
+
+    return run(
+        data, commit, client.packages, publish_rules, update_from, verify,
+        lambda: 0 if args.no_site else subprocess.run([str(here / "tools/publish_site.sh")], check=False).returncode,
+        lambda folder: fetch(folder, args.repository, args.branch),
+    )
+
+
 def packaging(argv: list[str]) -> int:
     return subprocess.run([bun(), str(packages_tool()), *argv], check=False).returncode
 
@@ -330,6 +365,15 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--no-verify", action="store_true", help="leave the proofs for later: `maston verify --all`")
     p.add_argument("--work", help="the verifier's folder")
     p.add_argument("--cpus", help="the CPUs that the verifier may use, such as 16-31")
+    p = command("nightly", nightly, "publish, prove and put up what changed on Verne's main, for a timer")
+    p.add_argument("--data")
+    p.add_argument("--rattle")
+    p.add_argument("--work", default="~/.cache/maston", help="the verifier's folder")
+    p.add_argument("--jobs", type=int, default=8)
+    p.add_argument("--cpus")
+    p.add_argument("--repository", default="https://github.com/crutcher/verne.git")
+    p.add_argument("--branch", default="main")
+    p.add_argument("--no-site", action="store_true", help="leave the public site as it is")
     p = command("search", search, "find packages")
     p.add_argument("words", nargs="+")
     p = command("theorem", theorem, "find theorems, definitions and contracts")
