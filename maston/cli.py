@@ -98,6 +98,14 @@ def site(args) -> int:
     return 0
 
 
+def restore(args) -> int:
+    from .db import Database
+    from .restore import restore as make_again
+
+    print(f"{make_again(Database(data_folder(args)), args.site.rstrip('/'))} versions; `maston token` makes a token, `maston index-toolchain` adds AnTT's and Rattle's own libraries")
+    return 0
+
+
 def index_toolchain(args) -> int:
     from .db import Database
     from .toolchain import index_toolchain as index
@@ -355,6 +363,9 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--base-url", required=True, help="where it will be, such as https://USER.github.io/maston")
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--data")
+    p = command("restore", restore, "make a registry's data again from a site, with nothing proved again")
+    p.add_argument("--data")
+    p.add_argument("--site", default="https://napes.github.io/maston")
     p = command("index-toolchain", index_toolchain, "make AnTT's and Rattle's own libraries searchable")
     p.add_argument("--data")
     p.add_argument("--rattle")

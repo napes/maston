@@ -89,6 +89,16 @@ journalctl --user -u maston-nightly -n 50          # what the last run did
 With nothing new it ends in seconds. If a proof fails, the public site stays as it is, and the unit shows as failed. When Verne moves to
 another Rattle it stops and says so, since everything has to be proved again: do that by hand.
 
+## If the data is lost
+
+```sh
+uv run maston restore --data data                  # from the public site: every archive with its record, nothing proved again
+uv run maston token me --admin --verifier --data data > data/token
+uv run maston index-toolchain --data data          # AnTT's and Rattle's own libraries, from a Rattle checkout
+```
+
+The database isn't in this repository. The public site holds all that is needed to make it again, up to the last time it was put up.
+
 ## From another computer
 
 Forward the port and open the same address:
