@@ -83,3 +83,10 @@ def test_numbers():
 def test_repacking_changes_nothing():
     data = pack("a/one")
     assert hashlib.sha256(repack(*archive.read(data))).digest() == hashlib.sha256(data).digest()
+
+
+def test_dependents_follow_a_breaking_version_that_an_earlier_run_published():
+    old = published(pack("a/one", lemmas=BASE.replace("size = 3", "size = 4"), version="0.2.0"), pack("a/two", {"a/one": "0.1.0"}))
+    fresh = {"a/one": pack("a/one", lemmas=BASE.replace("size = 3", "size = 4")), "a/two": pack("a/two", {"a/one": "0.1.0"})}
+    found = changes(fresh, old)
+    assert said(found) == [("a/two", "0.1.0", "0.2.0")] and archive.read(found[0].data)[0].dependencies == {"a/one": "0.2.0"}

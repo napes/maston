@@ -86,14 +86,15 @@ journalctl --user -u maston-nightly -n 50          # what the last run did
 ```
 
 `maston nightly` fetches Verne's main into a clone of its own, publishes the packages that changed, proves them, and puts the site up again.
-With nothing new it ends in seconds. If a proof fails, the public site stays as it is, and the unit shows as failed. When Verne moves to
+With nothing new it ends in seconds. If a proof fails, the public site stays as it is, the unit shows as failed, and the next night tries it
+again, since the network or the disk can have been the reason. When Verne moves to
 another Rattle it stops and says so, since everything has to be proved again: do that by hand.
 
 ## If the data is lost
 
 ```sh
 uv run maston restore --data data                  # from the public site: every archive with its record, nothing proved again
-uv run maston token me --admin --verifier --data data > data/token
+(umask 077; uv run maston token me --admin --verifier --data data > data/token)
 uv run maston index-toolchain --data data          # AnTT's and Rattle's own libraries, from a Rattle checkout
 ```
 

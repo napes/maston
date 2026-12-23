@@ -87,7 +87,7 @@ def _module_page(module: str) -> int:
         if it["source"] and it["kind"] != "function" and s["proofs"]:
             out.append(f'<details class="small"><summary>{"Proof" if it["kind"] == "theorem" else "Definition"}</summary><pre>{render.code(it["source"], it["file"])}</pre></details>')
         out.append("</article>\n")
-    html = s["frame"].replace("@TITLE@", escape(module)).replace("@ITEMS@", "".join(out) + f'<script type="application/json" id="targets">{links.table()}</script>')
+    html = s["frame"].replace("@TITLE@", escape(module)).replace("@ITEMS@", '<noscript><p class="quiet">The links in these statements need JavaScript.</p></noscript>' + "".join(out) + f'<script type="application/json" id="targets">{links.table()}</script>')
     write(s["out"] / module / "index.html", html)
     return len(html.encode())
 

@@ -17,7 +17,7 @@ def night(tmp_path):
         rattle, listed, updated, site = RATTLE, True, 0, 0
 
         def __init__(self):
-            self.held = [{"name": "a/one", "version": "0.1.0", "verdict": "proved", "builtin": False}]
+            self.held = [{"name": "a/one", "version": "0.1.0", "verdict": "proved", "yanked": None}]
             self.did, self.said, self.proves = [], [], "proved"
 
         def fetch(self, folder):
@@ -27,15 +27,17 @@ def night(tmp_path):
             return "c" * 40
 
         def new(self, version, verdict="pending"):
-            self.held[0] |= {"version": version, "verdict": verdict}
+            self.held.append({"name": "a/one", "version": version, "verdict": verdict, "yanked": None})
 
         def step(self, name, answer=0):
             self.did.append(name)
             return answer
 
-        def verify(self, _):
-            self.held[0]["verdict"] = self.proves
-            return self.step("verify")
+        def verify(self, _, which):
+            for it in self.held:
+                if it["verdict"] == "pending" if which == "--all" else which == f"{it['name']}@{it['version']}":
+                    it["verdict"] = self.proves
+            return self.step(f"verify {which}")
 
         def run(self):
             self.did.clear()
@@ -51,13 +53,13 @@ def test_the_site_is_made_only_when_something_changed(night):
     assert night.run() == 0 and night.did == ["rules", "update", "site"]
     assert night.run() == 0 and night.did == ["rules", "update"]
     night.new("0.1.1")
-    assert night.run() == 0 and night.did == ["rules", "update", "verify", "site"]
+    assert night.run() == 0 and night.did == ["rules", "update", "verify --all", "site"]
 
 
 def test_a_failed_proof_keeps_the_site_as_it_is_every_night(night):
     night.new("0.1.1")
     night.proves = "failed"
-    for did in (["rules", "update", "verify"], ["rules", "update"]):
+    for did in (["rules", "update", "verify --all"], ["rules", "update", "verify a/one@0.1.1"]):
         assert night.run() == 1 and night.did == did and night.said[-1].endswith("a/one 0.1.1 is failed")
     night.new("0.1.2", "conditional")
     assert night.run() == 0 and night.did[-1] == "site"
@@ -102,3 +104,26 @@ def test_the_clone_follows_the_branch(tmp_path):
         git("commit", "-m", text, "--amend" if text == "two" else "--no-edit")  # a rewritten branch too
         nightly.fetch(clone, str(source), "main")
         assert (clone / "file").read_text() == text
+
+
+def test_a_failure_that_was_not_the_proofs_is_made_good_the_next_night(night):
+    night.new("0.1.1", "failed")
+    assert night.run() == 0 and night.did == ["rules", "update", "verify a/one@0.1.1", "site"]
+
+
+def test_a_yank_reaches_the_site(night):
+    night.new("0.1.1", "proved")
+    assert night.run() == 0
+    night.held[0]["yanked"] = "a mistake"
+    assert night.run() == 0 and night.did[-1] == "site"
+
+
+def test_a_killed_run_leaves_no_lock_behind(tmp_path):
+    source, clone = tmp_path / "source", tmp_path / "clone"
+    subprocess.run(["git", "init", "-q", "-b", "main", str(source)], check=True)
+    subprocess.run(["git", "-C", str(source), "-c", "user.name=t", "-c", "user.email=t@t.invalid", "commit", "-q", "--allow-empty", "-m", "one"], check=True)
+    nightly.fetch(clone, str(source), "main")
+    (clone / ".git/index.lock").touch()
+    nightly.fetch(clone, str(source), "main")
+    with pytest.raises(ValueError, match="git fetch failed"):
+        nightly.fetch(clone, str(source), "no-such-branch")

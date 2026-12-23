@@ -99,10 +99,9 @@ def site(args) -> int:
 
 
 def restore(args) -> int:
-    from .db import Database
     from .restore import restore as make_again
 
-    print(f"{make_again(Database(data_folder(args)), args.site.rstrip('/'))} versions; `maston token` makes a token, `maston index-toolchain` adds AnTT's and Rattle's own libraries")
+    print(f"{make_again(data_folder(args), args.site.rstrip('/'))} versions; `maston token` makes a token, `maston index-toolchain` adds AnTT's and Rattle's own libraries")
     return 0
 
 
@@ -315,12 +314,16 @@ def nightly(args) -> int:
         os.environ["VERNE"] = str(verne)
         return update(words)
 
-    def verify(verne: Path) -> int:
+    def versions() -> list[dict]:
+        names = [p["name"] for p in client.packages() if not p["builtin"]]
+        return [{key: v[key] for key in ("version", "verdict", "yanked")} | {"name": name} for name in names for v in client.package(name)["versions"]]
+
+    def verify(verne: Path, which: str) -> int:
         words = ["--work", str(Path(args.work).expanduser()), "--jobs", str(args.jobs), "--rattle", str(rattle), *(["--cpus", args.cpus] if args.cpus else [])]
-        return tool(verne, "verify", "--all", *words)
+        return tool(verne, "verify", which, *words)
 
     return run(
-        data, commit, client.packages, publish_rules, update_from, verify,
+        data, commit, versions, publish_rules, update_from, verify,
         lambda: 0 if args.no_site else subprocess.run([str(here / "tools/publish_site.sh")], check=False).returncode,
         lambda folder: fetch(folder, args.repository, args.branch),
     )

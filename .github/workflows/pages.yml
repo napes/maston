@@ -15,7 +15,7 @@ jobs:
           gh release download site --repo "$GITHUB_REPOSITORY" --pattern site.tar.zst
           mkdir site && tar --zstd -xf site.tar.zst -C site && rm site.tar.zst
           du -sh site && find site -type f | wc -l
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with: {path: site}
       - id: pages
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

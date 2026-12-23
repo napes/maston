@@ -40,6 +40,12 @@ def next_version(version: str, breaks: bool) -> str:
     return f"{major + 1}.0.0" if major else f"0.{minor + 1}.0"
 
 
+def compatible(old: str, new: str) -> bool:
+    """Whether what relies on `old` can take `new` instead."""
+    (a, b, *_), (c, d, *_) = (version.split("-")[0].split(".") for version in (old, new))
+    return a == c and (a != "0" or b == d)
+
+
 def promises(manifest: Manifest, files: dict[str, bytes]) -> set[tuple]:
     """What a dependent's code and proofs can rely on: each exported statement, and each definition's body, but no proof."""
     _, items = examine(manifest, files)
@@ -85,12 +91,14 @@ def changes(packed: dict[str, bytes], latest) -> list[Change]:
     for name in sorted(fresh):
         visit(name)
 
-    found, versions, broke = [], {}, set()
+    found, versions = [], {}
     for name in order:
         manifest, files = fresh[name]
         data = latest(name)
         old = archive.read(data) if data else None
-        moved = sorted((set(manifest.dependencies) | set(manifest.theories)) & broke)
+        # Against what was published, and not only what this run publishes: an earlier run can have ended between the two.
+        held = (old[0].dependencies | old[0].theories) if old else {}
+        moved = sorted(n for n in manifest.dependencies | manifest.theories if n in held and n in versions and not compatible(held[n], versions[n]))
         reasons, breaks = [], False
         if old is None:
             reasons = ["new"]
@@ -105,8 +113,6 @@ def changes(packed: dict[str, bytes], latest) -> list[Change]:
             continue
         version = manifest.version if old is None else next_version(old[0].version, breaks)
         versions[name] = version
-        if breaks:
-            broke.add(name)
         # A dependency is at least at the version that this source was written against.
         now = {key: {n: versions.get(n, v) for n, v in getattr(manifest, key).items()} for key in ("dependencies", "test_dependencies", "theories")}
         manifest = replace(manifest, version=version, **now).check()
